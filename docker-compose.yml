@@ -1,0 +1,12 @@
+services:
+  web:
+    build: .
+    container_name: devops-sample-app
+    ports:
+      - "8080:80"
+    volumes:
+      - ./app:/var/www/html
+    environment:
+      - APACHE_SERVERNAME=localhost
+    command: >
+      sh -c "echo 'ServerName localhost' >> /etc/apache2/apache2.conf && apache2-foreground"
